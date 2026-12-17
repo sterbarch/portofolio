@@ -3,7 +3,7 @@ const SITE = {
   umum: {
     nama: "Atanasius Anjar Wirawan",
     brand: "Atanasius",
-    menu: { tentang: "Tentang", proyek: "Proyek", prediksi: "Prediksi", kontak: "Kontak" },
+    menu: { tentang: "Tentang", karya: "Karya", prediksi: "Prediksi", kontak: "Kontak" },
     // Kolom profil di sisi kiri semua halaman
     profil: {
       foto: "assets/foto-profil.jpg",
@@ -17,8 +17,10 @@ const SITE = {
     metaDeskripsi: "Portofolio Atanasius Anjar Wirawan, mahasiswa Elektromedis Universitas Sanata Dharma.",
     judul: "Tentang",
     // Tanda **teks** membuat tebal
-    paragraf: [
-      "Saya mahasiswa **Elektromedis** di Universitas Sanata Dharma. Saya tertarik pada **elektronika** dan **Internet of Things (IoT)**, dan belajar lewat pengalaman langsung: merakit, menguji coba, lalu mengevaluasi."
+        paragraf: [
+      "Saya mahasiswa **Elektromedis** di Universitas Sanata Dharma. Saya tertarik pada **elektronika** dan **Internet of Things (IoT)**. Saya belajar dengan merakit, menguji coba, lalu mengevaluasi hasilnya.",
+      "Di kuliah, saya membiasakan diri mempraktikkan materi segera setelah selesai kelas. Saya menyelesaikan setiap tugas sampai tuntas, memeriksa hasil kerja, dan memperbaiki kesalahan.",
+      "Saya penasaran dan suka mencoba hal baru, dan saya terus mencoba ketika rangkaian atau program belum jalan atau memiliki masalah. Saya menerima evaluasi dengan terbuka. Ke depan, saya ingin memperdalam elektronika dan IoT serta kemampuan menggunakan komputer dalam problem solving."
     ],
     judulBiodata: "Biodata",
     baris: [
@@ -34,16 +36,22 @@ const SITE = {
     ]
   },
 
-  proyek: {
-    judulTab: "Proyek | Atanasius Anjar Wirawan",
-    metaDeskripsi: "Proyek Atanasius Anjar Wirawan.",
-    judul: "Proyek",
+  karya: {
+    judulTab: "Karya | Atanasius Anjar Wirawan",
+    metaDeskripsi: "Karya dan pencapaian Atanasius Anjar Wirawan.",
+    judul: "Karya",
+    judulProyek: "Hasil Project dan Keterampilan",
     // FOTO DOKUMENTASI: simpan foto di folder assets, lalu isi, contoh:
     // foto: ["assets/timbangan-1.jpg", "assets/timbangan-2.jpg"]
     daftar: [
       { judul: "Timbangan Digital IoT", deskripsi: "Timbangan dengan ESP32, load cell, dan HX711; data berat dipantau lewat dashboard web.", tag: ["ESP32","Loadcell", "HX711", "PHP & MySQL"], status: "Pengujian", foto: ["assets/timbangan-1.jpg"] },
       { judul: "Lampu Jalan Otomatis", deskripsi: "Simulasi lampu yang menyala sesuai cahaya menggunakan sensor LDR.", tag: ["PCB", "LDR", "Relay"], status: "Simulasi", foto: ["assets/lampu-jalan-1.jpg"] },
-    ]
+      { judul: "Aplikasi MIT App Inventor + HiveMQ", deskripsi: "Pembuatan aplikasi Android dengan MIT App Inventor yang terhubung ke broker HiveMQ lewat MQTT.", tag: ["MIT App Inventor", "HiveMQ", "MQTT"], status: "", foto: ["assets/app-inventor-hivemq.jpg"] },
+      { judul: "Rancangan 3D Body TWS", deskripsi: "Pembuatan rancangan 3D body True Wireless Stereo (TWS) menggunakan SOLIDWORKS.", tag: ["SOLIDWORKS", "Desain 3D", "TWS"], status: "", foto: ["assets/tws-3d.jpg"] },
+      { judul: "Schematic & PCB Layout", deskripsi: "Perancangan skematik rangkaian dan tata letak (layout) PCB.", tag: ["Schematic", "PCB Layout"], status: "", foto: ["assets/schematic-pcb.jpg"] },
+      { judul: "Pembuatan PCB", deskripsi: "Proses pembuatan PCB dari desain layout hingga menjadi papan rangkaian.", tag: ["PCB"], status: "", foto: ["assets/pembuatan-pcb.jpg"] },
+    ],
+
   },
 
   prediksi: {

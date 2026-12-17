@@ -1,7 +1,9 @@
 // Membangun halaman dari content.js. Edit teks di content.js, bukan di sini.
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-const page = document.body.dataset.page || "tentang";
+const alias = { proyek: "karya" }; // nama lama tetap bisa dipakai
+const rawPage = document.body.dataset.page || "tentang";
+const page = alias[rawPage] || rawPage;
 const U = SITE.umum, D = SITE[page];
 const hrefOf = (k) => (k === "tentang" ? "index.html" : `${k}.html`);
 const tags = (a = []) => a.map((t) => `<span>${esc(t)}</span>`).join("");
@@ -35,12 +37,19 @@ function renderTentang(d) {
     <h2>${esc(d.judulBiodata)}</h2><table class="bio-table"><tbody>${rows}</tbody></table>`;
 }
 
-function renderProyek(d) {
-  return `${heading(d)}${d.daftar.map((x) => `<article class="project">
-    <h2>${esc(x.judul)}</h2><p>${esc(x.deskripsi)}</p>
+function renderKarya(d) {
+  const proyek = d.daftar.map((x) => `<article class="project">
+    <h3>${esc(x.judul)}</h3><p>${esc(x.deskripsi)}</p>
     <div class="tag-list">${tags(x.tag)}</div>
-    <p class="meta"><strong>Status:</strong> ${esc(x.status)}</p>
-    ${(x.foto || []).length ? `<div class="photo-grid">${x.foto.map((f) => `<img src="${esc(f)}" alt="Dokumentasi ${esc(x.judul)}" loading="lazy" onerror="this.remove()">`).join("")}</div>` : ""}</article>`).join("")}`;
+    ${x.status ? `<p class="meta"><strong>Status:</strong> ${esc(x.status)}</p>` : ""}
+    ${(x.foto || []).length ? `<div class="photo-grid">${x.foto.map((f) => `<div class="foto-box" data-label="Foto proyek"><img src="${esc(f)}" alt="Dokumentasi ${esc(x.judul)}" loading="lazy" onerror="this.remove()"></div>`).join("")}</div>` : ""}</article>`).join("");
+  const kartu = (d.pencapaian || []).map((p, i) => `<figure class="kartu-foto">
+    <div class="foto-box" data-label="Foto pencapaian ${i + 1}"><img src="${esc(p.foto)}" alt="${esc(p.judul || "Pencapaian " + (i + 1))}" loading="lazy" onerror="this.remove()"></div>
+    ${p.judul || p.keterangan ? `<figcaption>${p.judul ? `<strong>${esc(p.judul)}</strong>` : ""}${p.keterangan ? `<span>${esc(p.keterangan)}</span>` : ""}</figcaption>` : ""}</figure>`).join("");
+  return `${heading(d)}<h2 class="sub-judul">${esc(d.judulProyek)}</h2>${proyek}
+    <section class="pencapaian"><h2>${esc(d.judulPencapaian)}</h2>
+    ${d.deskripsiPencapaian ? `<p class="pencapaian-desc">${esc(d.deskripsiPencapaian)}</p>` : ""}
+    <div class="galeri">${kartu}</div></section>`;
 }
 
 function renderPrediksi(d) {
@@ -53,7 +62,7 @@ function renderKontak(d) {
     <a href="${esc(k.link)}"${k.link.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(k.teks)}</a></li>`).join("")}</ul>`;
 }
 
-const renderers = { tentang: renderTentang, proyek: renderProyek, prediksi: renderPrediksi, kontak: renderKontak };
+const renderers = { tentang: renderTentang, karya: renderKarya, prediksi: renderPrediksi, kontak: renderKontak };
 
 document.title = D.judulTab;
 const meta = document.querySelector('meta[name="description"]');
