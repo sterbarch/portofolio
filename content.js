@@ -31,7 +31,7 @@ const SITE = {
       ["Kampus", "Universitas Sanata Dharma"],
       ["Jurusan", "Elektromedis"],
       ["Email", "atananjar@gmail.com"],
-      ["Minat", "Elektronika, Internet of Things, pcb, dan pemrograman"],
+      ["Minat", "Elektronika, Internet of Things, Pcb, dan Pemrograman"],
       ["Keterampilan", "ESP32, MQTT, Schematic & PCB Layout"]
     ]
   },
@@ -46,10 +46,9 @@ const SITE = {
     daftar: [
       { judul: "Timbangan Digital IoT", deskripsi: "Timbangan dengan ESP32, load cell, dan HX711; data berat dipantau lewat dashboard web.", tag: ["ESP32","Loadcell", "HX711", "PHP & MySQL"], status: "Pengujian", foto: ["assets/timbangan-1.jpg"] },
       { judul: "Lampu Jalan Otomatis", deskripsi: "Simulasi lampu yang menyala sesuai cahaya menggunakan sensor LDR.", tag: ["PCB", "LDR", "Relay"], status: "Simulasi", foto: ["assets/lampu-jalan-1.jpg"] },
-      { judul: "Aplikasi MIT App Inventor + HiveMQ", deskripsi: "Pembuatan aplikasi Android dengan MIT App Inventor yang terhubung ke broker HiveMQ lewat MQTT.", tag: ["MIT App Inventor", "HiveMQ", "MQTT"], status: "", foto: ["assets/app-inventor-hivemq.jpg"] },
+      { judul: "Aplikasi MIT App Inventor + HiveMQ", deskripsi: "Pembuatan aplikasi dengan MIT App Inventor yang terhubung ke broker HiveMQ lewat MQTT.", tag: ["MIT App Inventor", "HiveMQ", "MQTT"], status: "", foto: ["assets/app-inventor-hivemq.jpg"] },
       { judul: "Rancangan 3D Body TWS", deskripsi: "Pembuatan rancangan 3D body True Wireless Stereo (TWS) menggunakan SOLIDWORKS.", tag: ["SOLIDWORKS", "Desain 3D", "TWS"], status: "", foto: ["assets/tws-3d.jpg"] },
       { judul: "Schematic & PCB Layout", deskripsi: "Perancangan skematik rangkaian dan tata letak (layout) PCB.", tag: ["Schematic", "PCB Layout"], status: "", foto: ["assets/schematic-pcb.jpg"] },
-      { judul: "Pembuatan PCB", deskripsi: "Proses pembuatan PCB dari desain layout hingga menjadi papan rangkaian.", tag: ["PCB"], status: "", foto: ["assets/pembuatan-pcb.jpg"] },
     ],
 
   },
